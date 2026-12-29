@@ -191,3 +191,37 @@ body {
         background: #16587B;
         color: #F5EEDD;
     }
+
+/* --- Кнопки экспорта и импорта (резервная копия JSON) --- */
+.backup-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.backup-btn {
+    flex: 1;
+    padding: 10px 12px;
+    background: #F5EEDD; /* Merino */
+    color: #16587B; /* Venice Blue */
+    border: 2px solid #16587B; /* Venice Blue */
+    border-radius: 6px;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(22, 88, 123, 0.15);
+    transition: 0.2s;
+}
+
+    .backup-btn:hover {
+        background: #84B3CE; /* Rock Blue */
+    }
+
+    .backup-btn:active {
+        transform: translateY(1px);
+    }
+
+@media (max-width: 520px) {
+    .backup-controls {
+        flex-direction: column;
+    }
+}

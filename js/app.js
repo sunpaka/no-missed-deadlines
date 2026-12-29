@@ -122,3 +122,57 @@ function render() {
 }
 
 render();
+
+// --- Экспорт и импорт задач (JSON) ---
+const exportBtn = document.getElementById('exportBtn');
+const importBtn = document.getElementById('importBtn');
+const importFile = document.getElementById('importFile');
+
+exportBtn.addEventListener('click', () => {
+    if (tasks.length === 0) {
+        alert('Список задач пуст — сохранять пока нечего.');
+        return;
+    }
+
+    const dataStr = JSON.stringify(tasks, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `planner-backup-${getLocalDateString()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+});
+
+importBtn.addEventListener('click', () => {
+    importFile.click();
+});
+
+importFile.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+        try {
+            const importedTasks = JSON.parse(event.target.result);
+
+            if (!Array.isArray(importedTasks)) {
+                alert('Ошибка: неверный формат файла.');
+                return;
+            }
+
+            tasks = importedTasks;
+            saveAndRender();
+            alert('Задачи успешно загружены!');
+        } catch (err) {
+            alert('Не удалось прочитать файл. Убедись, что выбран корректный JSON.');
+        } finally {
+            importFile.value = '';
+        }
+    };
+    reader.readAsText(file);
+});

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Планировщик задач — v1.1</title>
+    <title>Планировщик задач — v1.2</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -28,6 +28,12 @@
 
             <button type="submit">Добавить</button>
         </form>
+
+        <div class="backup-controls">
+            <button type="button" id="exportBtn" class="backup-btn">Сохранить JSON</button>
+            <button type="button" id="importBtn" class="backup-btn">Загрузить JSON</button>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
 
         <section id="schedule"></section>
     </main>
