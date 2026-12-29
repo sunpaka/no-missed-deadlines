@@ -1,22 +1,21 @@
 @font-face {
-  font-family: 'Press Start 2P';
-  src: url('PressStart2P-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+    font-family: 'Press Start 2P';
+    src: url('PressStart2P-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Press Start 2P', sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', sans-serif;
 }
 
 body {
     background-color: #F5EEDD; /* Merino */
     color: #16587B; /* Venice Blue */
-    /* Рекомендую уменьшить базовый размер шрифта для пиксельного шрифта */
-    font-size: 12px; 
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -25,6 +24,12 @@ body {
     color: #F5EEDD; /* Merino */
     padding: 20px;
     text-align: center;
+}
+
+.device-clock {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #84B3CE; /* Rock Blue */
 }
 
 .container {
@@ -41,31 +46,75 @@ body {
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(22, 88, 123, 0.2); /* Тень в цвет Venice Blue */
+    box-shadow: 0 2px 8px rgba(22, 88, 123, 0.2);
 }
 
-.task-form input {
-    padding: 10px;
-    border: 2px solid #16587B; /* Venice Blue */
-    border-radius: 6px;
-    font-size: 12px; /* Уменьшено для пиксельного шрифта */
-    background-color: #F5EEDD; /* Merino */
-    color: #16587B; /* Venice Blue */
+    .task-form input[type="text"],
+    .task-form input[type="date"],
+    .task-form input[type="time"] {
+        padding: 10px;
+        border: 2px solid #16587B; /* Venice Blue */
+        border-radius: 6px;
+        font-size: 12px;
+        background-color: #F5EEDD; /* Merino */
+        color: #16587B; /* Venice Blue */
+    }
+
+    .task-form input:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+#taskInput {
+    flex: 1 1 100%;
 }
 
-#taskInput { flex: 1 1 100%; }
-#taskDate, #taskTime { flex: 1 1 45%; }
+#taskDate {
+    flex: 1 1 40%;
+}
+
+.time-control {
+    flex: 1 1 55%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#taskTime {
+    flex: 1;
+}
+
+.no-time-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+    .no-time-label input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #16587B;
+        cursor: pointer;
+    }
 
 .task-form button {
     flex: 1 1 100%;
-    padding: 10px;
+    padding: 12px;
     background: #16587B; /* Venice Blue */
     color: #F5EEDD; /* Merino */
     border: none;
     border-radius: 6px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
 }
+
+    .task-form button:hover {
+        opacity: 0.9;
+    }
 
 .task-item {
     background: #F5EEDD; /* Merino */
@@ -75,9 +124,57 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     border-left: 6px solid #16587B; /* Venice Blue */
     box-shadow: 0 2px 5px rgba(22, 88, 123, 0.15);
+    transition: 0.2s;
 }
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.check-btn {
+    min-width: 28px;
+    height: 28px;
+    background: #F5EEDD;
+    color: #16587B;
+    border: 2px solid #16587B;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+    .check-btn:hover {
+        background: #84B3CE;
+    }
+
+.task-meta {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* Стили для выполненной задачи */
+.task-item.completed {
+    opacity: 0.6;
+    border-left-color: #84B3CE;
+}
+
+    .task-item.completed .task-text {
+        text-decoration: line-through;
+    }
+
+    .task-item.completed .check-btn {
+        background: #16587B;
+        color: #F5EEDD;
+    }
 
 .delete-btn {
     background: #84B3CE; /* Rock Blue */
@@ -87,11 +184,10 @@ body {
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.2s; /* Плавная смена цвета при наведении */
+    transition: 0.2s;
 }
 
-/* Добавил эффект при наведении на кнопку удаления */
-.delete-btn:hover {
-    background: #16587B;
-    color: #F5EEDD;
-}
+    .delete-btn:hover {
+        background: #16587B;
+        color: #F5EEDD;
+    }

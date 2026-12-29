@@ -3,24 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Планировщик задач — v1.0</title>
+    <title>Планировщик задач — v1.1</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="app-header">
         <h1>Мой планировщик</h1>
-        <p>Базовая версия: список задач</p>
+        <p>Список задач</p>
+        <div id="deviceClock" class="device-clock"></div>
     </header>
 
     <main class="container">
         <form id="taskForm" class="task-form">
-            <input type="text" id="taskInput" placeholder="Что нужно сделать?" required>
+            <input type="text" id="taskInput" placeholder="Новая задача..." required>
             <input type="date" id="taskDate" required>
-            <input type="time" id="taskTime" required>
+
+            <div class="time-control">
+                <input type="time" id="taskTime" disabled>
+                <label class="no-time-label">
+                    <input type="checkbox" id="noTimeCheckbox" checked>
+                    <span>Без времени</span>
+                </label>
+            </div>
+
             <button type="submit">Добавить</button>
         </form>
 
-        <div id="schedule" class="schedule-area"></div>
+        <section id="schedule"></section>
     </main>
 
     <script src="js/app.js"></script>

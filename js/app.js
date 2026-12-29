@@ -2,22 +2,81 @@ let tasks = JSON.parse(localStorage.getItem('planner_v1')) || [];
 
 const form = document.getElementById('taskForm');
 const schedule = document.getElementById('schedule');
+const taskDateInput = document.getElementById('taskDate');
+const taskTimeInput = document.getElementById('taskTime');
+const noTimeCheckbox = document.getElementById('noTimeCheckbox');
+const deviceClock = document.getElementById('deviceClock');
 
-document.getElementById('taskDate').value = new Date().toISOString().split('T')[0];
+// Получаем локальную дату устройства в формате YYYY-MM-DD (без сдвига в UTC)
+function getLocalDateString(dateObj = new Date()) {
+    const year = dateObj.getFullYear();
+    const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const day = String(dateObj.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+// Обновляем часы и часовой пояс устройства в реальном времени
+function updateDeviceClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const dateStr = now.toLocaleDateString([], { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    deviceClock.textContent = `${dateStr} | ${timeStr} (${timeZone})`;
+}
+
+setInterval(updateDeviceClock, 1000);
+updateDeviceClock();
+
+// Устанавливаем текущую локальную дату при загрузке
+taskDateInput.value = getLocalDateString();
+
+// Управление полем времени через чекбокс "Без времени"
+noTimeCheckbox.addEventListener('change', () => {
+    taskTimeInput.disabled = noTimeCheckbox.checked;
+    if (noTimeCheckbox.checked) {
+        taskTimeInput.value = '';
+    } else if (!taskTimeInput.value) {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        taskTimeInput.value = `${hours}:${minutes}`;
+    }
+});
+
+// Сброс формы в состояние по умолчанию (сегодняшняя дата + "Без времени")
+function resetFormDefaults() {
+    form.reset();
+    taskDateInput.value = getLocalDateString();
+    noTimeCheckbox.checked = true;
+    taskTimeInput.disabled = true;
+    taskTimeInput.value = '';
+}
 
 form.addEventListener('submit', (e) => {
     e.preventDefault();
     const text = document.getElementById('taskInput').value.trim();
-    const date = document.getElementById('taskDate').value;
-    const time = document.getElementById('taskTime').value;
+    const date = taskDateInput.value;
+    const isNoTime = noTimeCheckbox.checked;
+    const time = isNoTime ? '' : taskTimeInput.value;
 
-    if (!text || !date || !time) return;
+    if (!text || !date || (!isNoTime && !time)) return;
 
-    tasks.push({ id: Date.now(), text, date, time });
+    tasks.push({
+        id: Date.now(),
+        text,
+        date,
+        time,
+        completed: false
+    });
+
     saveAndRender();
-    form.reset();
-    document.getElementById('taskDate').value = new Date().toISOString().split('T')[0];
+    resetFormDefaults();
 });
+
+function toggleTask(id) {
+    tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+    saveAndRender();
+}
 
 function deleteTask(id) {
     tasks = tasks.filter(t => t.id !== id);
@@ -35,16 +94,31 @@ function render() {
         return;
     }
 
-    const sorted = [...tasks].sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`));
-    schedule.innerHTML = sorted.map(t => `
-        <div class="task-item">
-            <div>
-                <strong>${t.text}</strong>
-                <div style="font-size: 13px; color: #64748b;"> ${t.date} в  ${t.time}</div>
+    // Сортировка: сначала по дате, затем по времени (задачи без времени идут первыми в свой день)
+    const sorted = [...tasks].sort((a, b) => {
+        const timeA = a.time || '00:00';
+        const timeB = b.time || '00:00';
+        return `${a.date}T${timeA}`.localeCompare(`${b.date}T${timeB}`);
+    });
+
+    schedule.innerHTML = sorted.map(t => {
+        const dateTimeLabel = t.time ? `${t.date} в ${t.time}` : `${t.date} (без времени)`;
+        const completedClass = t.completed ? 'completed' : '';
+        const checkIcon = t.completed ? '✓' : '&nbsp;';
+
+        return `
+            <div class="task-item ${completedClass}">
+                <div class="task-left">
+                    <button class="check-btn" onclick="toggleTask(${t.id})" title="Отметить выполненной">${checkIcon}</button>
+                    <div class="task-info">
+                        <strong class="task-text">${t.text}</strong>
+                        <div class="task-meta">${dateTimeLabel}</div>
+                    </div>
+                </div>
+                <button class="delete-btn" onclick="deleteTask(${t.id})" title="Удалить">✕</button>
             </div>
-            <button class="delete-btn" onclick="deleteTask(${t.id})">✕</button>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 render();
