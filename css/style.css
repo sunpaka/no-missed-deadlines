@@ -1,0 +1,97 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('PressStart2P-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Press Start 2P', sans-serif;
+}
+
+body {
+    background-color: #F5EEDD; /* Merino */
+    color: #16587B; /* Venice Blue */
+    /* Рекомендую уменьшить базовый размер шрифта для пиксельного шрифта */
+    font-size: 12px; 
+    line-height: 1.5;
+}
+
+.app-header {
+    background: #16587B; /* Venice Blue */
+    color: #F5EEDD; /* Merino */
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+
+.task-form {
+    background: #84B3CE; /* Rock Blue */
+    padding: 16px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(22, 88, 123, 0.2); /* Тень в цвет Venice Blue */
+}
+
+.task-form input {
+    padding: 10px;
+    border: 2px solid #16587B; /* Venice Blue */
+    border-radius: 6px;
+    font-size: 12px; /* Уменьшено для пиксельного шрифта */
+    background-color: #F5EEDD; /* Merino */
+    color: #16587B; /* Venice Blue */
+}
+
+#taskInput { flex: 1 1 100%; }
+#taskDate, #taskTime { flex: 1 1 45%; }
+
+.task-form button {
+    flex: 1 1 100%;
+    padding: 10px;
+    background: #16587B; /* Venice Blue */
+    color: #F5EEDD; /* Merino */
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.task-item {
+    background: #F5EEDD; /* Merino */
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid #16587B; /* Venice Blue */
+    box-shadow: 0 2px 5px rgba(22, 88, 123, 0.15);
+}
+
+.delete-btn {
+    background: #84B3CE; /* Rock Blue */
+    color: #16587B; /* Venice Blue */
+    border: 2px solid #16587B; /* Venice Blue */
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s; /* Плавная смена цвета при наведении */
+}
+
+/* Добавил эффект при наведении на кнопку удаления */
+.delete-btn:hover {
+    background: #16587B;
+    color: #F5EEDD;
+}
